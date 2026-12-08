@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Patient Intake Form – Crestwood Court Veterinary Clinic</title>
+<style>
+  :root {
+    --blue: #5b8fd6;
+    --blue-dark: #3f6fb3;
+    --ink: #1f2933;
+    --muted: #5f6b7a;
+    --line: #d7dde5;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ok: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; padding: 20px 8px 8px; }
+  header h1 { margin: 0 0 4px; color: var(--blue); font-size: 1.7rem; letter-spacing: .2px; }
+  header p { margin: 2px 0; color: var(--muted); }
+  header .paw { font-size: 1.6rem; vertical-align: middle; margin: 0 10px; }
+  .intro { background: #e9f0fb; border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: 6px; margin: 12px 0 18px; font-size: .95rem; }
+  fieldset {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px 6px; margin: 0 0 16px;
+  }
+  legend { font-weight: 700; color: var(--blue-dark); padding: 0 6px; font-size: 1.05rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .field { flex: 1 1 220px; margin-bottom: 12px; }
+  .field.sm { flex: 0 1 140px; }
+  .field.xs { flex: 0 1 100px; }
+  .field.full { flex: 1 1 100%; }
+  label { display: block; font-size: .88rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], select, textarea {
+    width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px;
+    font: inherit; background: #fff; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  textarea { min-height: 70px; resize: vertical; }
+  .yn { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .yn:last-of-type { border-bottom: 0; }
+  .yn span { flex: 1; }
+  .choices { display: flex; gap: 6px; flex-shrink: 0; }
+  .choices label {
+    margin: 0; cursor: pointer; font-weight: 600; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; background: #fff; user-select: none;
+  }
+  .choices input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .choices input:checked + label, .choices label:has(input:checked) { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .choices label:has(input:focus-visible) { outline: 2px solid var(--blue-dark); }
+  .req { color: #c62828; }
+  .terms { background: #fff8e6; border: 2px solid #1f2933; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .terms h3 { margin: 0 0 8px; text-align: center; font-size: 1rem; letter-spacing: .5px; }
+  .terms p { margin: 0 0 10px; font-size: .95rem; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; }
+  .agree input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+  .sig { font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive; font-size: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+  button {
+    font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 8px; border: 0; cursor: pointer;
+  }
+  .primary { background: var(--blue); color: #fff; flex: 1 1 240px; font-size: 1.05rem; }
+  .primary:hover { background: var(--blue-dark); }
+  .secondary { background: #fff; color: var(--blue-dark); border: 1px solid var(--blue); flex: 1 1 160px; }
+  .secondary:hover { background: #e9f0fb; }
+  .hint { color: var(--muted); font-size: .88rem; margin: 6px 0 24px; }
+  .status { display: none; background: #e8f5e9; border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 6px; margin: 10px 0; }
+  .status.show { display: block; }
+  .err { color: #c62828; font-size: .9rem; display: none; margin-top: 6px; }
+  .err.show { display: block; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px 0 30px; }
+  @media print {
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .intro, .actions, .hint, .status, footer, .err { display: none !important; }
+    fieldset { break-inside: avoid; border-color: #999; margin-bottom: 10px; padding-bottom: 0; }
+    input, select, textarea { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 4px 2px; }
+    .choices label { border-color: #999; }
+    .choices label:has(input:checked) { background: #000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="paw">🐾</span>Crestwood Court Veterinary Clinic<span class="paw">🐾</span></h1>
+    <p>211 NE Crestwood Court, Vancouver, WA 98684</p>
+    <p><a href="tel:+13602548811">360-254-8811</a></p>
+  </header>
+
+  <div class="intro">
+    <strong>New Patient Intake Form.</strong> Please fill this out before your visit. When you're done, tap
+    <strong>Send to Clinic</strong> and it will open an email to us with your answers already filled in.
+    Fields marked <span class="req">*</span> are required.
+  </div>
+
+  <form id="intake" novalidate>
+
+    <fieldset>
+      <legend>Owner Information</legend>
+      <div class="row">
+        <div class="field"><label for="owner">Owner's Name <span class="req">*</span></label><input type="text" id="owner" name="Owner's Name" required autocomplete="name"></div>
+        <div class="field"><label for="coowner">Co-Owner</label><input type="text" id="coowner" name="Co-Owner"></div>
+      </div>
+      <div class="row">
+        <div class="field full"><label for="address">Address <span class="req">*</span></label><input type="text" id="address" name="Address" required autocomplete="street-address"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="city">City <span class="req">*</span></label><input type="text" id="city" name="City" required autocomplete="address-level2"></div>
+        <div class="field xs"><label for="state">State</label><input type="text" id="state" name="State" value="WA" autocomplete="address-level1"></div>
+        <div class="field sm"><label for="zip">Zip</label><input type="text" id="zip" name="Zip" inputmode="numeric" autocomplete="postal-code"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="cell">Cell Phone <span class="req">*</span></label><input type="tel" id="cell" name="Cell Phone" required autocomplete="tel"></div>
+        <div class="field"><label for="home">Home Phone</label><input type="tel" id="home" name="Home Phone"></div>
+        <div class="field"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="Email" required autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div class="field full">
+          <label for="priorvet">Prior Vet Clinic for Records</label>
+          <input type="text" id="priorvet" name="Prior Vet Clinic" placeholder="Clinic name and city, if any">
+          <div class="hint" style="margin:6px 0 0">Prior records can be sent to <a href="mailto:cw.receptionist@thrivepet.com">cw.receptionist@thrivepet.com</a></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pet Information</legend>
+      <div class="row">
+        <div class="field sm"><label for="species">Species <span class="req">*</span></label>
+          <select id="species" name="Species" required><option value="">Choose…</option><option>Cat</option><option>Dog</option></select></div>
+        <div class="field"><label for="petname">Pet Name <span class="req">*</span></label><input type="text" id="petname" name="Pet Name" required></div>
+        <div class="field"><label for="breed">Breed</label><input type="text" id="breed" name="Breed"></div>
+        <div class="field sm"><label for="color">Color</label><input type="text" id="color" name="Color"></div>
+      </div>
+      <div class="row">
+        <div class="field sm"><label for="sex">Sex</label>
+          <select id="sex" name="Sex"><option value="">Choose…</option><option>Female</option><option>Male</option></select></div>
+        <div class="field"><label for="dob">Date of Birth / Age</label><input type="text" id="dob" name="DOB / Age" placeholder="e.g. 10/02/2026 or 9 weeks"></div>
+        <div class="field sm"><label for="fixed">Spayed / Neutered?</label>
+          <select id="fixed" name="Spayed/Neutered"><option value="">Choose…</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+        <div class="field sm"><label for="living">Indoor / Outdoor</label>
+          <select id="living" name="Indoor/Outdoor"><option value="">Choose…</option><option>Indoor</option><option>Outdoor</option><option>Both</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Health History</legend>
+      <div class="row">
+        <div class="field full"><label for="health">Previous Health Problems</label><textarea id="health" name="Previous Health Problems"></textarea></div>
+        <div class="field full"><label for="meds">Drug Reactions / Medications Currently Being Used</label><textarea id="meds" name="Drug Reactions / Current Medications"></textarea></div>
+      </div>
+
+      <div class="yn"><span>Do you travel with your pet?</span>
+        <div class="choices">
+          <label><input type="radio" name="Travels with pet" value="No">No</label>
+          <label><input type="radio" name="Travels with pet" value="Yes">Yes</label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field full"><label for="travelwhere">If yes, where?</label><input type="text" id="travelwhere" name="Travel - where"></div>
+      </div>
+
+      <div class="yn"><span>Is your pet on a program for controlling internal parasites (dewormer)?</span>
+        <div class="choices"><label><input type="radio" name="Dewormer program" value="Yes">Yes</label><label><input type="radio" name="Dewormer program" value="No">No</label></div></div>
+      <div class="yn"><span>Is your pet on a preventative program for external parasites such as fleas and ticks?</span>
+        <div class="choices"><label><input type="radio" name="Flea/tick prevention" value="Yes">Yes</label><label><input type="radio" name="Flea/tick prevention" value="No">No</label></div></div>
+      <div class="yn"><span>Does your pet frequently have noticeably unpleasant breath?</span>
+        <div class="choices"><label><input type="radio" name="Unpleasant breath" value="Yes">Yes</label><label><input type="radio" name="Unpleasant breath" value="No">No</label></div></div>
+      <div class="yn"><span>Are you aware of the health benefits of regular dental cleanings?</span>
+        <div class="choices"><label><input type="radio" name="Aware of dental benefits" value="Yes">Yes</label><label><input type="radio" name="Aware of dental benefits" value="No">No</label></div></div>
+      <div class="yn"><span>Has your pet been microchipped?</span>
+        <div class="choices"><label><input type="radio" name="Microchipped" value="Yes">Yes</label><label><input type="radio" name="Microchipped" value="No">No</label></div></div>
+      <div class="yn"><span>Have you been here before with another pet?</span>
+        <div class="choices"><label><input type="radio" name="Been here before" value="Yes">Yes</label><label><input type="radio" name="Been here before" value="No">No</label></div></div>
+      <div class="yn"><span>Has your pet been seen by another veterinarian recently?</span>
+        <div class="choices"><label><input type="radio" name="Seen by another vet recently" value="Yes">Yes</label><label><input type="radio" name="Seen by another vet recently" value="No">No</label></div></div>
+      <div class="yn"><span>Does your pet have allergies or had a vaccine reaction?</span>
+        <div class="choices"><label><input type="radio" name="Allergies / vaccine reaction" value="Yes">Yes</label><label><input type="radio" name="Allergies / vaccine reaction" value="No">No</label></div></div>
+
+      <div class="row" style="margin-top:10px">
+        <div class="field full"><label for="reaction">Reaction to what?</label><input type="text" id="reaction" name="Reaction to what"></div>
+        <div class="field"><label for="heard">How did you hear about us?</label><input type="text" id="heard" name="How did you hear about us"></div>
+        <div class="field"><label for="doctor">Prefers to see Dr.</label><input type="text" id="doctor" name="Prefers to see Dr."></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment Policy &amp; Signature</legend>
+      <div class="terms">
+        <h3>ALL FEES ARE DUE UPON RELEASE OF PATIENT</h3>
+        <p>We accept the following forms of payment: Cash, ATM/Debit, Visa, MasterCard, American Express, Discover and CareCredit.
+           Sorry, no checks or in-house payment plans.</p>
+        <label class="agree"><input type="checkbox" id="agree" name="Agreed to payment policy" required>
+          <span>I have read and agree to the payment policy above. <span class="req">*</span></span></label>
+      </div>
+      <div class="row">
+        <div class="field"><label for="signature">Owner's Signature (type your full name) <span class="req">*</span></label>
+          <input type="text" id="signature" name="Owner's Signature" class="sig" required></div>
+        <div class="field sm"><label for="sigdate">Date</label><input type="date" id="sigdate" name="Date"></div>
+      </div>
+    </fieldset>
+
+    <div class="err" id="err">Please fill in the required fields marked with <span class="req">*</span> and agree to the payment policy.</div>
+
+    <div class="actions">
+      <button type="submit" class="primary">📧 Send to Clinic</button>
+      <button type="button" class="secondary" id="copyBtn">Copy my answers</button>
+      <button type="button" class="secondary" id="printBtn">Print / Save as PDF</button>
+    </div>
+    <div class="status" id="status"></div>
+    <p class="hint">
+      <strong>Send to Clinic</strong> opens your email app with everything filled in; just hit send.
+      If your phone doesn't open an email, use <strong>Copy my answers</strong> and paste them into an email to
+      <a href="mailto:cw.receptionist@thrivepet.com">cw.receptionist@thrivepet.com</a>, or print the form and bring it with you.
+    </p>
+  </form>
+
+  <footer>Crestwood Court Veterinary Clinic · 211 NE Crestwood Court, Vancouver, WA 98684 · 360-254-8811</footer>
+</div>
+
+<script>
+  // ---- Clinic settings: change these if the receiving address ever changes ----
+  const CLINIC_EMAIL = "cw.receptionist@thrivepet.com";
+  const SUBJECT_PREFIX = "New Patient Intake";
+  // -----------------------------------------------------------------------------
+
+  const form = document.getElementById("intake");
+  const status = document.getElementById("status");
+  const err = document.getElementById("err");
+  document.getElementById("sigdate").valueAsDate = new Date();
+
+  function collect() {
+    const lines = [];
+    let section = "";
+    for (const fs of form.querySelectorAll("fieldset")) {
+      section = fs.querySelector("legend").textContent.trim();
+      lines.push("", "== " + section.toUpperCase() + " ==");
+      const seen = new Set();
+      for (const el of fs.querySelectorAll("input, select, textarea")) {
+        const name = el.name;
+        if (!name || seen.has(name)) continue;
+        let value = "";
+        if (el.type === "radio") {
+          const checked = fs.querySelector(`input[name="${CSS.escape(name)}"]:checked`);
+          value = checked ? checked.value : "(not answered)";
+        } else if (el.type === "checkbox") {
+          value = el.checked ? "Yes" : "No";
+        } else {
+          value = el.value.trim() || "-";
+        }
+        seen.add(name);
+        lines.push(name + ": " + value.replace(/\r?\n/g, " / "));
+      }
+    }
+    return lines.join("\n").trim();
+  }
+
+  function valid() {
+    let ok = true;
+    for (const el of form.querySelectorAll("[required]")) {
+      const bad = el.type === "checkbox" ? !el.checked : !el.value.trim();
+      el.style.outline = bad ? "2px solid #c62828" : "";
+      if (bad) ok = false;
+    }
+    err.classList.toggle("show", !ok);
+    if (!ok) form.querySelector("[required]:invalid, [required][style*='c62828']")?.scrollIntoView({behavior:"smooth", block:"center"});
+    return ok;
+  }
+
+  function showStatus(msg) { status.textContent = msg; status.classList.add("show"); }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!valid()) return;
+    const pet = document.getElementById("petname").value.trim();
+    const owner = document.getElementById("owner").value.trim();
+    const subject = `${SUBJECT_PREFIX}: ${pet} (${owner})`;
+    const body = collect();
+    const url = `mailto:${CLINIC_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = url;
+    showStatus("Your email app should open with the form filled in. Just press Send. If nothing opened, use \"Copy my answers\".");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const text = collect();
+    try {
+      await navigator.clipboard.writeText(text);
+      showStatus("Copied! Paste it into an email to " + CLINIC_EMAIL + ".");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      showStatus("Copied! Paste it into an email to " + CLINIC_EMAIL + ".");
+    }
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
